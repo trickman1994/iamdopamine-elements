@@ -656,7 +656,7 @@ function failGate(g,now){ g.done=true; engine.swellStop(g.swell); if(g.type==='c
  const f=$('flash'); replay(f,'go'); if(G.shields<=0)die(); }
 function tapFX(power,q){ jTap(power); const tier=Math.min(6,tierOf()); const cs=tier>=3?[0xf0abfc,0x67e8f9,0xfcd34d,0xffffff,0x7ef3d8]:[jU.uA.value.getHex(),jU.uB.value.getHex(),0xffffff];
  burst(jw,cs,10+5*tier,3+1.1*tier,0.85,0.9); wave(tier>=3?0xf0abfc:0xe9d5ff,2.2+0.5*tier,0.45,0.85); wave(0xffffff,1.5+0.3*tier,0.26,0.9); J.haloKick=1; engine.tapPop(G.tapN++,tier,q); }
-function onPress(t,cx,cy){ if(G.state==='playing'){ const mh=miniHitTest(cx,cy); if(mh){ miniTap(mh,t); return; } } G.holding=true; const g=activeGate(t);
+function onPress(t,cx,cy){ if(G.state==='playing'){ const mh=miniHitTest(cx,cy); if(mh){ const ag=activeGate(t); if(!ag){ miniTap(mh,t); return; } if(mh.kind!=='trap'){ mh.sq=-0.35; mh.sqv=-2.5; } } } G.holding=true; const g=activeGate(t);
  if(g&&g.type==='iris'){ if(g.press==null&&t<g.t-0.15){ g.press=t; g.swell=engine.swell(g.t); haptic('tick'); J.sv-=1.5; J.squintT=0.2; wave(0xc4b5fd,2.4,0.4,0.8); } else jTap(0.4); return; }
  if(g&&g.type==='coral'){ g.hits++; const k=g.hits/g.need; J.coral=true; J.inflate=0.25+0.75*k; J.heat=Math.min(1,J.heat+0.35); jRipple(rand(-1,1),rand(-1,1),rand(-1,1),0.07,11); jTap(0.9+0.4*k); engine.inflatePop(g.hits); haptic('tick'); G.shake=Math.max(G.shake,0.1);
   burst(jw,[0xff6b8b,0xffb347,0xfcd34d,0xffffff],16,4+3*k,0.85,1); wave(0xff6b8b,2.4+2*k,0.4,0.9); if(g.mesh)g.mesh.userData.jig=1;
